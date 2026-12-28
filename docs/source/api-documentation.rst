@@ -149,3 +149,4 @@ API Documentation
       viren2d.Marker
       viren2d.MarkerStyle
       viren2d.TextStyle
+      viren2d.measure_text

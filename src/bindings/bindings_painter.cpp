@@ -305,6 +305,31 @@ private:
 
 
 void RegisterPainter(py::module &m) {
+  m.def("measure_text", &MeasureText, R"docstr(
+        Measures a text block in pixels without creating a painter or drawing.
+
+        **Corresponding C++ API:** ``viren2d::MeasureText``.
+
+        Args:
+          text: A list of strings, one per line. Blank lines count towards
+            the height.
+          text_style: The :class:`~viren2d.TextStyle` to use for the layout.
+          padding: Horizontal and vertical padding in pixels on each side.
+
+        Returns:
+          A :class:`~viren2d.Vec2d` with the width and height that
+          :meth:`~viren2d.Painter.draw_text` would return without rotation.
+          An empty list or invalid style yields zero width and height.
+
+        Example:
+          >>> import viren2d
+          >>> style = viren2d.TextStyle(size=20, bold=True)
+          >>> size = viren2d.measure_text(['First line', 'Second line'], style)
+        )docstr",
+        py::arg("text"),
+        py::arg("text_style") = TextStyle(),
+        py::arg("padding") = Vec2d(0.0, 0.0));
+
   py::class_<PainterWrapper> painter(m, "Painter", R"docstr(
         A *Painter* lets you draw on its canvas.
 
@@ -1189,6 +1214,7 @@ void RegisterPainter(py::module &m) {
         "draw_text",
         &PainterWrapper::DrawText, R"docstr(
         Draws single- or multi-line text.
+        Use :func:`~viren2d.measure_text` to check the size before drawing.
 
         **Corresponding C++ API:** ``viren2d::Painter::DrawText``.
 

@@ -28,6 +28,17 @@ using Matrix3x3d = Eigen::Matrix<double, 3, 3, Eigen::RowMajor>;
 using Matrix3x4d = Eigen::Matrix<double, 3, 4, Eigen::RowMajor>;
 
 
+/// Returns the width and height in pixels that Painter::DrawText would
+/// report without rotation. No painter or canvas is needed.
+///
+/// Pass one string per line. Padding is applied on both sides of each
+/// axis. An empty list or invalid style returns zero size.
+Vec2d MeasureText(
+    const std::vector<std::string> &text,
+    const TextStyle &text_style = TextStyle(),
+    const Vec2d &padding = {0.0, 0.0});
+
+
 /// The Painter provides functionality to draw on a canvas.
 class Painter {
 public:
@@ -319,6 +330,7 @@ public:
 
 
   /// Draws single- or multi-line text.
+  /// Use MeasureText to query the size before drawing.
   /// See documentation of `DrawTextBox` for details on the parameters.
   Rect DrawText(
       const std::vector<std::string> &text,

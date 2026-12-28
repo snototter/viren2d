@@ -12,6 +12,7 @@ Defining Styles
    viren2d.LineStyle
    viren2d.MarkerStyle
    viren2d.TextStyle
+   viren2d.measure_text
 
 
 ~~~~~~~~~~~
@@ -75,3 +76,4 @@ Text Style
    :autosummary-nosignatures:
    :members:
 
+.. autofunction:: viren2d.measure_text

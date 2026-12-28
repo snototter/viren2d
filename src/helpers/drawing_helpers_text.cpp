@@ -1,5 +1,6 @@
 // STL
 #include <cmath>
+#include <memory>
 #include <string>
 #include <cstdlib>
 
@@ -20,6 +21,32 @@ namespace wgu = werkzeugkiste::geometry;
 
 
 namespace viren2d {
+
+Vec2d MeasureText(
+    const std::vector<std::string> &text,
+    const TextStyle &text_style, const Vec2d &padding) {
+  if (text.empty() || !text_style.IsValid()) {
+    return {0.0, 0.0};
+  }
+
+  // Use the same surface type as the painter for consistent font metrics.
+  // Measuring the layout needs a Cairo context but draws no pixels.
+  std::unique_ptr<cairo_surface_t, decltype(&cairo_surface_destroy)> surface(
+      cairo_image_surface_create(CAIRO_FORMAT_ARGB32, 1, 1),
+      cairo_surface_destroy);
+  std::unique_ptr<cairo_t, decltype(&cairo_destroy)> context(
+      cairo_create(surface.get()), cairo_destroy);
+
+  helpers::ApplyTextStyle(context.get(), text_style, false);
+  helpers::MultiLineText layout(text, text_style, context.get());
+  if (cairo_status(context.get()) != CAIRO_STATUS_SUCCESS) {
+    return {0.0, 0.0};
+  }
+  layout.Align({0.0, 0.0}, Anchor::TopLeft, padding, {-1.0, -1.0});
+  return {layout.Width(), layout.Height()};
+}
+
+
 namespace helpers {
 //---------------------------------------------------- Text metrics
 SingleLineText::SingleLineText(

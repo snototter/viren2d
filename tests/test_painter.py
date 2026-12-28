@@ -444,6 +444,19 @@ def test_draw_rect():
                     assert not p.draw_rect(rect, style, fill_color)
 
 
+def test_measure_text_matches_draw_text():
+    single = viren2d.measure_text(['Hello'])
+    text = ['Hello', '', 'World!']
+    style = viren2d.TextStyle(size=23, bold=True, italic=True, line_spacing=1.4)
+    padding = (3, 5)
+    multi = viren2d.measure_text(text=text, text_style=style, padding=padding)
+
+    p = viren2d.Painter(height=300, width=400)
+    assert single == p.draw_text(['Hello'], (10, 100)).size
+    box = p.draw_text(text, (10, 200), text_style=style, padding=padding)
+    assert multi == box.size
+
+
 def test_draw_text():
     # Try drawing on uninitialized canvas
     p = viren2d.Painter()
