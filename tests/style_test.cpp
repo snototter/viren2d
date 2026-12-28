@@ -168,7 +168,31 @@ TEST(StyleTest, LineOperators) {
   EXPECT_EQ(arrow_style1, arrow_style2);
 }
 
-//TODO test textstyle
+
+TEST(StyleTest, MeasureTextWithoutCanvas) {
+  auto style = viren2d::TextStyle(19, "monospace");
+  style.line_spacing = 1.25;
+  const auto line = viren2d::MeasureText({"Wide line"}, style);
+  EXPECT_GT(line.Width(), 0.0);
+  EXPECT_GT(line.Height(), 0.0);
+
+  const viren2d::Vec2d padding(3.5, 2.0);
+  const auto size = viren2d::MeasureText({"A", "", "Wide line"}, style, padding);
+  EXPECT_DOUBLE_EQ(size.Width(), line.Width() + 2 * padding.X());
+  EXPECT_DOUBLE_EQ(
+      size.Height(), line.Height() * (1 + 2 * style.line_spacing) + 2 * padding.Y());
+}
+
+
+TEST(StyleTest, MeasureTextEmptyOrInvalid) {
+  const viren2d::Vec2d zero(0, 0);
+  EXPECT_EQ(viren2d::MeasureText({}), zero);
+  auto style = viren2d::TextStyle();
+  style.size = 0;
+  EXPECT_EQ(viren2d::MeasureText({"test"}, style, {3, 4}), zero);
+}
+
+
 //TODO test boundingbox2dstyle
 
 TEST(StyleTest, MarkerStyleTest) {
